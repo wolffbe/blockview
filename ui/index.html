@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+  <title>Pay-as-you-Go on Blockchain</title>
+  <meta name="description" content="Robot/Blockchain Demo">
+
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" type="text/css" rel="stylesheet">
+</head>
+
+<body id="myPage" data-spy="scroll" data-target=".navbar" data-offset="60">
+
+<nav class="navbar navbar-default navbar-fixed-top">
+  <div class="container">
+    <div class="navbar-left">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span> 
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="myNavbar">
+      <ul class="nav navbar-nav navbar-right">
+        <li><span id="welcome">Welcome <span class="username"></span> (<span class="balance"></span> ETH)</span></li>
+        <li><a href="#" data-toggle="modal" data-target="#login-modal">CHANGE USER</a></li>
+        <li><a href="#cleaning">CLEANING</a></li>
+        <li><a href="#status">STATUS</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="modal fade" id="login-modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    	  <div class="modal-dialog">
+				<div class="loginmodal-container">
+					<h1 class="login-h1">Login</h1><br>
+  					<input id="btnUser0" type="submit" name="login" class="login loginmodal-submit" value="Alice">
+  					<input id="btnUser1" type="submit" name="login" class="login loginmodal-submit" value="Bob">
+				</div>
+			</div>
+</div>
+
+<div class="modal fade" id="msg-modal" tabindex="-1" role="dialog" style="display: none;">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        <p id="msg-text">No message</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="jumbotron text-center">
+  <h1>Pay-as-you-Go on Blockchain</h1> 
+  <p>Control a cleaning robot with transactions on the Ethereum Blockchain</p> 
+</div>
+
+<div id="cleaning" class="container-fluid">
+		<div class="panel panel-primary">
+			<div class="panel-heading">Request a Cleaning Job</div>
+  			<div class="panel-body">
+          <p>You are logged in as user <span class="username">Bob</span>!</p>
+          <div class="form-container">
+            <div class="form-group">
+              <label class="control-label" for="duration">Cleaning duration: </label>
+              <select id="duration" class="form-control">
+                <option value="45">45 Seconds</option>
+                <option value="150">2.5 Minutes</option>
+                <option value="300">5 Minutes</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+            <div class="form-group" id="custom_duration_container">
+              <label class="control-label" for="custom_duration">Custom:</label>
+              <div class="input-group">
+                <input class="form-control" id="custom_duration" type="number" maxlength="3">
+                <div class="input-group-addon">Minutes</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="current_price">Price:</label>
+              <div class="input-group" id="current_price_group">
+                <input class="form-control" id="current_price" type="number" maxlength="3" readonly>
+                <div class="input-group-addon">ETH</div>
+              </div>
+            </div>
+            <button id="request_cleaning" type="submit" class="btn btn-primary">Request Cleaning</button>
+          </div>
+				</div>
+			</div>
+		</div>
+</div>
+
+<div style="text-align: center;">
+    <button id="switch_to_live_mode" type="submit" class="btn btn-primary" onClick="switch_to_transaction_dashboard()">Switch to the Transaction Simulation Dashboard</button>
+    <script>
+        function switch_to_transaction_dashboard(){
+            location.replace("transaction_simulation_dashboard.html");
+        }
+    </script>
+</div>
+
+
+<div id="status" class="container-fluid">
+    <div class="panel panel-primary">
+      <div class="panel-heading">Status</div>
+        <div class="panel-body">
+          <table id="pendingTable" class="table table-striped">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Duration</th>
+              <th>Status</th>
+              <th>User</th>
+              <th>Timestamp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+            </tr>
+          </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+</div>
+
+<footer class="container-fluid">
+    <b
+  <p>Blockchain Robot Demo</p> 
+</footer>
+
+<script type="text/javascript" src="vendor/jquery/jquery.min.js"></script>
+<script type="text/javascript" src="vendor/bootstrap/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="vendor/web3/web3.min.js"></script>
+<script type="text/javascript" src="data.js"></script>
+<script type="text/javascript" src="blockchain.js"></script>
+<script type="text/javascript" src="ui.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+# Private proof-of-work Ethereum network for the transaction simulation dashboard.
+# Five geth 1.10 nodes: Alice, Bob, Robot (user nodes) and Miner 1, Miner 2.
+# Start with: docker compose up -d   (see start-network.ps1)
+name: blockview
+
+x-geth: &geth
+  image: ethereum/client-go:v1.10.26
+  entrypoint: ["/bin/sh", "/setup/node-entrypoint.sh"]
+  restart: unless-stopped
+
+services:
+  alice:
+    <<: *geth
+    container_name: blockview-alice
+    environment:
+      NODEKEY: "64c0bbaac6e845f177ca8d255a0dc7cf5fd5e5e832d408c6ad96df17f7a77c64"
+      ETHERBASE: ""
+    ports:
+      - "127.0.0.1:8545:8545"
+    volumes:
+      - alice-data:/data
+      - ./:/setup:ro
+    networks:
+      chain:
+        ipv4_address: 172.28.0.11
+  bob:
+    <<: *geth
+    container_name: blockview-bob
+    environment:
+      NODEKEY: "a31fe27398c453ad6f5345cb383f60218f46138707aeb83dfd94c4afb07df11b"
+      ETHERBASE: ""
+    ports:
+      - "127.0.0.1:8546:8545"
+    volumes:
+      - bob-data:/data
+      - ./:/setup:ro
+    networks:
+      chain:
+        ipv4_address: 172.28.0.12
+  robot:
+    <<: *geth
+    container_name: blockview-robot
+    environment:
+      NODEKEY: "6ecec46c942e6f0507b72252fb1c12aa6912eb192d31a916a8b338afbb5b7d00"
+      ETHERBASE: ""
+    ports:
+      - "127.0.0.1:8547:8545"
+    volumes:
+      - robot-data:/data
+      - ./:/setup:ro
+    networks:
+      chain:
+        ipv4_address: 172.28.0.13
+  miner1:
+    <<: *geth
+    container_name: blockview-miner1
+    environment:
+      NODEKEY: "269ed0a676f7a80c3d4ba2bc4f1e64fa34e8604f30ccf8fa52129675e03dd12c"
+      ETHERBASE: "0x00cD52E220ce8A128D10301bd94F807EB8304a1D"
+    ports:
+      - "127.0.0.1:8548:8545"
+    volumes:
+      - miner1-data:/data
+      - ./:/setup:ro
+      - dag:/dag
+    networks:
+      chain:
+        ipv4_address: 172.28.0.21
+  miner2:
+    <<: *geth
+    container_name: blockview-miner2
+    environment:
+      NODEKEY: "d2f8ee6fce4bbf15e0a90469688466b36233af8ac1ac15e5f1ce3d8373295053"
+      ETHERBASE: "0x00282725878D093D4fAeE98e211fff589ba7de53"
+    ports:
+      - "127.0.0.1:8549:8545"
+    volumes:
+      - miner2-data:/data
+      - ./:/setup:ro
+      - dag:/dag
+    networks:
+      chain:
+        ipv4_address: 172.28.0.22
+
+networks:
+  chain:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+
+volumes:
+  alice-data:
+  bob-data:
+  robot-data:
+  miner1-data:
+  miner2-data:
+  dag:

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+
+<title>Blockchain Transaction Simulation Dashboard</title>
+    
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0">
+
+<script type="text/javascript" src="./vendor/jquery/jquery.min.js"></script>
+<script type="text/javascript" src="./vendor/web3/web3.min.js"></script>
+<script type="text/javascript" src="./lib/transaction_simulation_dashboard.js"></script>
+<link rel="stylesheet" type="text/css" href="./lib/style.css">
+
+</head>
+
+<body>
+<div id="stage">
+    
+    <p id="title">Blockchain Transaction Simulation Dashboard</p>
+
+                        
+    <!-- ALICE -->
+    
+    <!-- Depiction of Alice including her Blockchain -->
+    
+    <img id="alice" src="./lib/img/alice.png" />
+    <img id="alicebc" src="./lib/img/bc.png" />
+    <span id="alice_label">Alice (Full Node)</span>
+    <span id="alice_address">N/A</span>
+    <span id="alice_balance">10 Ether</span>
+    
+    <!-- Transactions and PoW Verification -->
+    
+    <img id="transaction_alice1" src="./lib/img/transaction.png" />
+    <img id="transaction_alice2" src="./lib/img/transaction.png" />
+        
+    <img id="alice_pow_verification" src="lib/img/verification.png"/>    
+
+    <!-- BOB -->
+    
+    <!-- Depiction of Bob including his Blockchain -->
+    
+    <img id="bob" src="./lib/img/bob.png" />
+    <img id="bobbc" src="./lib/img/bc.png" />
+    <span id="bob_label">Bob (Full Node)</span>
+    <span id="bob_address">N/A</span>
+    <span id="bob_balance">10 Ether</span>
+    
+    <!-- Transactions and PoW Verification -->
+    
+    <img id="transaction_bob1" src="./lib/img/transaction.png" />
+    <img id="transaction_bob2" src="./lib/img/transaction.png" />
+        
+    <img id="bob_pow_verification" class="bob_pow_verification" src="lib/img/verification.png"/>
+    
+    <!-- ROBOT and Smart Contract -->
+    
+    <!-- Depiction of the Robot and the Smart Contract including its Blockchain -->
+    
+    <img id="robot" src="./lib/img/robot.png" />
+    <img id="smartcontract" src="./lib/img/sc.png" />
+    <img id="robotbc" src="./lib/img/bc.png" />
+    <span id="robot_label">Robot (Light Node)</span>
+    <span id="robot_address">N/A</span>
+    <span id="robot_balance">0 Ether</span>
+    <span id="robot_payment">Price for Request: N/A</span>
+    
+    <!-- Transactions and PoW Verification -->
+    
+    <img id="transaction_robot1" src="./lib/img/transaction.png" />
+    <img id="transaction_robot2" src="./lib/img/transaction.png" />
+    
+    <img id="robot_pow_verification" src="./lib/img/verification.png"/>
+    
+    <!-- Details to the Request Status -->
+    
+    <span id="request_execution_label" >Executing Request</span>
+    
+    <div id="request_progress_container" >
+        <div id="request_progress"></div>
+    </div>
+    
+    <span id="request_execution_label_done">Done!</span>
+
+    <!-- MINER 1 -->
+    
+    <!-- Depiction of Miner 1 including its Blockchain -->
+
+    <img id="miner1" src="./lib/img/miner.png" />
+    <img id="miner1bc" src="./lib/img/bc.png" />
+    <span id="miner1_label">Miner 1 (EVM)</span>
+    <span id="miner1_address">N/A</span>
+    <span id="miner1_balance">N/A Ether</span>
+    <span id="transaction_fee1">Transaction Fee: N/A</span>
+    
+    <!-- Blocks of Miner 1 -->
+    
+    <img id="miner1bcb1" src="./lib/img/block.png" />
+    <img id="miner1bcb2" src="./lib/img/block.png" />
+    
+    <!-- PoW and Solution -->
+    
+    <div id="miner1_pow" ></div>
+    
+    <img id="miner1_powsolution1" src="lib/img/pow.png">
+    <img id="miner1_powsolution2" src="lib/img/pow.png">
+    <img id="miner1_powsolution3" src="lib/img/pow.png">
+    <img id="miner1_powsolution4" src="lib/img/pow.png">
+    
+    <!-- Verified Transactions and blocks for Alice, Bob, the Robot and Miner 2 -->
+    
+    <img id="b4alice1" src="./lib/img/block.png" />
+    <img id="b4alice2"  src="./lib/img/block.png" />
+    <img id="transaction4alice1" src="./lib/img/transaction.png" />
+    <img id="transaction4alice2"  src="./lib/img/transaction.png" />
+    
+    <img id="b4bob1" src="./lib/img/block.png" />
+    <img id="b4bob2" src="./lib/img/block.png" />
+    <img id="transaction4bob1" src="./lib/img/transaction.png" />
+    <img id="transaction4bob2" src="./lib/img/transaction.png" />
+    
+    <img id="b4robot1" src="./lib/img/block.png" />
+    <img id="b4robot2" src="./lib/img/block.png" />
+    <img id="transaction4robot1" src="./lib/img/transaction.png" />
+    <img id="transaction4robot2" src="./lib/img/transaction.png" />
+    
+    <img id="b4miner2_1" src="./lib/img/block.png" />
+    <img id="b4miner2_2" src="./lib/img/block.png" />
+    <img id="transaction4miner2_1" src="./lib/img/transaction.png" />
+    <img id="transaction4miner2_2" src="./lib/img/transaction.png" />
+    
+    <!-- MINER 2 -->
+    
+    <!-- Depiction of Miner 2 including its Blockchain -->
+    
+    <img id="miner2" src="./lib/img/miner.png" />
+    <img id="miner2bc" src="./lib/img/bc.png" />
+    <span id="miner2_label">Miner 2 (EVM)</span>
+    <span id="miner2_address">N/A</span>
+    <span id="miner2_balance">N/A Ether</span>
+    <span id="transaction_fee2">Transaction Fee: N/A</span>
+    
+    <!-- Blocks of Miner 2 -->
+    
+    <img id="miner2bcb1" src="./lib/img/block.png" />
+    <img id="miner2bcb2" src="./lib/img/block.png" />
+    
+    <!-- PoW and Verification -->
+    
+    <div id="miner2_pow"></div>
+    
+    <img id="miner2_pow_verification" src="lib/img/verification.png"/>
+
+
+    <div id="chain_status" style="position:absolute; left:15vw; top:55.5vw; font-family:Arial, sans-serif; font-size:0.7vw; color:#7a8a86;">Connecting to blockchain…</div>
+
+    <!-- Mirror images used when Miner 2 wins the proof-of-work race -->
+    <img id="miner2_powsolution1" class="mirror" src="lib/img/pow.png">
+    <img id="miner2_powsolution2" class="mirror" src="lib/img/pow.png">
+    <img id="miner2_powsolution3" class="mirror" src="lib/img/pow.png">
+    <img id="miner2_powsolution4" class="mirror" src="lib/img/pow.png">
+    <img id="miner1_pow_verification" class="mirror" src="lib/img/verification.png"/>
+    <img id="b4miner1_1" class="mirror" src="./lib/img/block.png" />
+    <img id="transaction4miner1_1" class="mirror" src="./lib/img/transaction.png" />
+    <img id="b4miner1_2" class="mirror" src="./lib/img/block.png" />
+    <img id="transaction4miner1_2" class="mirror" src="./lib/img/transaction.png" />
+
+    <!-- Live log of what really happened on the blockchain for each step -->
+    <div id="chain_log">
+        <div id="chain_log_title">Steps on the blockchain <span>live</span></div>
+        <div id="chain_log_empty">Choose a transaction on the left. Its six steps then run here one after another, each one as it really happens on the 5-node network.</div>
+        <ol id="chain_log_list">
+            <li class="log-step" id="step_row1">
+                <span class="log-num">1</span>
+                <div class="log-body"><div class="log-title">Queue Transaction</div><div class="log-detail"></div></div>
+                <button type="button" class="step-btn" id="transaction_queue">Run &#9656;</button>
+            </li>
+            <li class="log-step" id="step_row2">
+                <span class="log-num">2</span>
+                <div class="log-body"><div class="log-title">Block Preparation</div><div class="log-detail"></div></div>
+                <button type="button" class="step-btn" id="block_preperation">Run &#9656;</button>
+            </li>
+            <li class="log-step" id="step_row3">
+                <span class="log-num">3</span>
+                <div class="log-body"><div class="log-title">Proof of Work</div><div class="log-detail"></div></div>
+                <button type="button" class="step-btn" id="pow">Run &#9656;</button>
+            </li>
+            <li class="log-step" id="step_row4">
+                <span class="log-num">4</span>
+                <div class="log-body"><div class="log-title">Communication of Solution</div><div class="log-detail"></div></div>
+                <button type="button" class="step-btn" id="solution_communication">Run &#9656;</button>
+            </li>
+            <li class="log-step" id="step_row5">
+                <span class="log-num">5</span>
+                <div class="log-body"><div class="log-title">Verification of Solution</div><div class="log-detail"></div></div>
+                <button type="button" class="step-btn" id="solution_verification">Run &#9656;</button>
+            </li>
+            <li class="log-step" id="step_row6">
+                <span class="log-num">6</span>
+                <div class="log-body"><div class="log-title">Broadcast of Block</div><div class="log-detail"></div></div>
+                <button type="button" class="step-btn" id="broadcast_block">Run &#9656;</button>
+            </li>
+        </ol>
+    </div>
+
+    <!-- BUTTONS -->
+    
+    <!-- Transaction Control Panel -->
+    
+    <div id="panel_control" >
+    <div id="panel_title">Transactions</div>
+    <button type="button" class="kind_button" id="btn_request_alice">Cleaning Request Alice</button>
+    <button type="button" class="kind_button" id="btn_request_bob">Cleaning Request Bob</button>
+    <button type="button" class="kind_button" id="btn_confirmation">Cleaning Confirmation</button>
+    
+        
+    </div>
+    
+    
+    <!-- Button to switch to the Payment Dashboard -->
+    
+    <button type="button" id="payment_dashboard">Switch to the Payment Dashboard</button>
+    
+</div>
+<script>
+/* The layout is sized to the window width (vw) and is about 57vw tall.
+   Scale the whole stage down when the window is too short, so nothing is cut off. */
+function fitStage() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var needed = w * 0.575;
+    var s = Math.min(1, h / needed);
+    var stage = document.getElementById('stage');
+    stage.style.transform = 'translateX(' + ((w - w * s) / 2) + 'px) scale(' + s + ')';
+}
+window.addEventListener('resize', fitStage);
+fitStage();
+</script>
+</body>
+</html>
+
+<!-- END OF PAGE -->

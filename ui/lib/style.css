@@ -1,0 +1,1302 @@
+    html, body {
+        margin: 0;
+        overflow: hidden;
+    }
+
+    /* All position:fixed elements are placed relative to this stage (it has a transform). */
+    #stage {
+        position: relative;
+        display: flow-root; /* keep the title's margin inside the stage */
+        width: 100vw;
+        height: 57.5vw;
+        transform-origin: 0 0;
+        transform: scale(1);
+        background-image: url("./img/p2p.png");
+        background-repeat: no-repeat;
+        background-size: cover;
+    }   
+
+    #title {
+        top: 0.5vw;
+        text-align: center;
+        font-size: 3vw;
+        font-family: Arial;
+    }
+
+    #logo_removed {
+        position: fixed;
+        top: 50vw;
+        right: 2vw;
+        height: 5vw;
+        width: auto;
+    }
+
+/* ALICE */
+
+/* Depiction of Alice including her Blockchain */
+
+    #alice {
+        position: fixed;
+        top: 11.5vw;
+        left: 13vw;
+        height: 12vw;
+        width: auto;
+    }
+
+    #alicebc {
+        position: fixed;
+        top: 24.5vw;
+        left: 5vw;
+        height: 5vw;
+        width: auto;
+    }
+
+    #alice_label {
+        position: fixed;
+        top: 9.5vw;
+        left: 10vw;
+        height: 11vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 1.5vw;
+        font-style: italic;
+    }
+
+    #alice_address {
+        position: fixed;
+        top: 30.5vw;
+        left: 5vw;
+        height: 11vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 0.8vw;
+        font-style: italic;
+    }
+
+    #alice_balance {
+        position: fixed;
+        top: 32.5vw;
+        left: 11.5vw;
+        height: 11vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 1.5vw;
+        font-style: italic;
+    }
+
+/* Transactions and PoW Verification */
+
+    #transaction_alice1 {
+        position: fixed;
+        top: 16vw;
+        left: 13.85vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+    #transaction_alice2 {
+        position: fixed;
+        top: 16vw;
+        left: 13.85vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+    #alice_pow_verification {
+        position: fixed;
+        top: 16vw;
+        left: 13.6vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+/* BOB */
+
+/* Depiction of Bob including his Blockchain */
+
+    #bob {
+        position: fixed;
+        top: 11.5vw;
+        left: 85vw;
+        height: 12vw;
+        width: auto;
+    }
+
+    #bobbc {
+        position: fixed;
+        top: 24.5vw;
+        left: 77.2vw;
+        height: 5vw;
+        width: auto;
+    }
+
+    #bob_label {
+        position: fixed;
+        top: 9.5vw;
+        left: 81.7vw;
+        height: 11vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 1.5vw;
+        font-style: italic;
+    }
+
+    #bob_address {
+        position: fixed;
+        top: 30.5vw;
+        left: 77vw;
+        height: 11vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 0.8vw;
+        font-style: italic;
+    }
+
+    #bob_balance {
+        position: fixed;
+        top: 32.5vw;
+        left: 84vw;
+        height: 11vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 1.5vw;
+        font-style: italic;
+    }
+
+/* Transactions and PoW Verification */
+
+    #transaction_bob1 {
+        position: fixed;
+        top: 15vw;
+        left: 85.87vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+    #transaction_bob2 {
+        position: fixed;
+        top: 15vw;
+        left: 85.87vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+    #bob_pow_verification {
+        position: fixed;
+        top: 15vw;
+        left: 85.7vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+/* ROBOT and the Smart Contract*/
+
+/* Depiction of the Robot and the Smart Contract including its Blockchain */
+
+    #robot {
+        position: fixed;
+        top: 11.5vw;
+        left: 42vw;
+        height: 8vw;
+        width: auto;
+    }
+
+    #smartcontract {
+        position: fixed;
+        top: 16vw;
+        left: 49vw;
+        height: 8vw;
+        width: auto;
+    }
+
+    #robotbc {
+        position: fixed;
+        top: 24.5vw;
+        left: 39vw;
+        height: 5vw;
+        width: auto;
+    }
+
+    #robot_label {
+        position: fixed;
+        top: 9.5vw;
+        left: 43.7vw;
+        height: 11vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 1.5vw;
+        font-style: italic;
+    }
+
+    #robot_address {
+        position: fixed;
+        top: 30.5vw;
+        left: 39vw;
+        height: 11vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 0.8vw;
+        font-style: italic;
+    }
+
+    #robot_balance {
+        position: fixed;
+        top: 32.5vw;
+        left: 46vw;
+        height: 1.9vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 1.5vw;
+        font-style: italic;
+    }
+
+    #robot_payment{
+        position: fixed;
+        top: 34.4vw;
+        left: 44.5vw;
+        height: 11vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 0.8vw;
+        font-style: italic;
+    }
+
+/* Transactions and PoW Verification */
+
+    #transaction_robot1 {
+        position: fixed;
+        top: 14.5vw;
+        left: 44.34vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+    #transaction_robot2 {
+        position: fixed;
+        top: 14.5vw;
+        left: 44.34vw;
+        height: 1.9vw;
+        width: auto;
+    }
+    
+    #robot_pow_verification{
+        position: fixed;
+        top: 14.5vw;
+        left: 44.34vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+/* Details to the Request Status */
+
+    #request_execution_label{
+        position: fixed;
+        top: 20vw;
+        left: 41.6vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 0.8vw;
+        font-weight: bold;
+    }
+
+    #request_progress_container{
+        position: fixed;
+        top: 21.1vw;
+        left: 41.75vw;
+        height: 1.2vw;
+        width: 6.7vw;
+    }
+
+    #request_progress{
+        top: 21.1vw;
+        left: 41.6vw;
+        height: 1.2vw;
+        width: 1%;
+        background-color: #00b388;
+    }
+
+    #request_execution_label_done{
+        position: fixed;
+        top: 20vw;
+        left: 42.55vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 2vw;
+        font-weight: bold;
+    }
+
+
+/* MINER 1 */
+
+/* Depiction of Miner 1 including its Blockchain */
+
+    #miner1 {
+        position: fixed;
+        top: 39.2vw;
+        left: 28.5vw;
+        height: 4vw;
+        width: auto;
+    }
+
+    #miner1bc {
+        position: fixed;
+        top: 44vw;
+        left: 21.5vw;
+        height: 5vw;
+        width: auto;
+    }
+
+    #miner1_label {
+        position: fixed;
+        top: 37vw;
+        left: 26vw;
+        height: 11vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 1.5vw;
+        font-style: italic;
+    }
+
+    #miner1_address {
+        position: fixed;
+        top: 50vw;
+        left: 20.5vw;
+        height: 11vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 0.8vw;
+        font-style: italic;
+    }
+
+    #miner1_balance {
+        position: fixed;
+        top: 52.2vw;
+        left: 28.1vw;
+        height: 11vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 1.5vw;
+        font-style: italic;
+    }
+
+    #transaction_fee1{
+        position: fixed;
+        top: 54vw;
+        left: 25.6vw;
+        height: 11vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 0.8vw;
+        font-style: italic;
+    }
+
+/* Blocks of Miner 1 */
+
+    #miner1bcb1 {
+        position: fixed;
+        top: 44.4vw;
+        left: 33.6vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+    #miner1bcb2 {
+        position: fixed;
+        top: 44.4vw;
+        left: 36.3vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+/* PoW and Solution */
+    
+    #miner1_pow {
+        position: fixed;
+        top: 39.05vw;
+        left: 33vw;
+        height: 3.8vw;
+        width: 6vw;
+        font-family: Arial;
+        font-size: 0.9vw;
+        word-wrap: break-word;
+    }
+
+    #miner1_powsolution1 {
+        position: fixed;
+        top: 39.6vw;
+        left: 34vw;
+        height: 3vw;
+        width: auto;
+    }
+
+    #miner1_powsolution2 {
+        position: fixed;
+        top: 39.6vw;
+        left: 34vw;
+        height: 3vw;
+        width: auto;
+    }
+
+    #miner1_powsolution3 {
+        position: fixed;
+        top: 39.6vw;
+        left: 34vw;
+        height: 3vw;
+        width: auto;
+    }
+
+    #miner1_powsolution4 {
+        position: fixed;
+        top: 39.6vw;
+        left: 34vw;
+        height: 3vw;
+        width: auto;
+    }
+
+/* Verified Transactions and Blocks for Alice, Bob, the Robot and Miner 2 */
+
+    #b4alice1 {
+        position: fixed;
+        top: 44.4vw;
+        left: 33.6vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+    #b4alice2 {
+        position: fixed;
+        top: 44.4vw;
+        left: 36.3vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+    #transaction4alice1 {
+        position: fixed;
+        top: 44.69vw;
+        left: 34.67vw;
+        height: 1.4vw;
+        width: auto;
+    }
+
+    #transaction4alice2 {
+        position: fixed;
+        top: 44.69vw;
+        left: 37.4vw;
+        height: 1.4vw;
+        width: auto;
+    }
+
+    #b4bob1 {
+        position: fixed;
+        top: 44.4vw;
+        left: 33.6vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+    #b4bob2 {
+        position: fixed;
+        top: 44.4vw;
+        left: 36.3vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+    #transaction4bob1 {
+        position: fixed;
+        top: 44.69vw;
+        left: 34.67vw;
+        height: 1.4vw;
+        width: auto;
+    }
+
+    #transaction4bob2 {
+        position: fixed;
+        top: 44.69vw;
+        left: 37.4vw;
+        height: 1.4vw;
+        width: auto;
+    }
+
+    #b4robot1 {
+        position: fixed;
+        top: 44.4vw;
+        left: 33.6vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+    #b4robot2 {
+        position: fixed;
+        top: 44.4vw;
+        left: 36.3vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+    #transaction4robot1 {
+        position: fixed;
+        top: 44.69vw;
+        left: 34.67vw;
+        height: 1.4vw;
+        width: auto;
+    }
+
+    #transaction4robot2 {
+        position: fixed;
+        top: 44.69vw;
+        left: 37.4vw;
+        height: 1.4vw;
+        width: auto;
+    }
+
+    #b4miner2_1 {
+        position: fixed;
+        top: 44.4vw;
+        left: 33.6vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+    #b4miner2_2 {
+        position: fixed;
+        top: 44.4vw;
+        left: 36.3vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+    #transaction4miner2_1 {
+        position: fixed;
+        top: 44.69vw;
+        left: 34.67vw;
+        height: 1.4vw;
+        width: auto;
+    }
+
+    #transaction4miner2_2 {
+        position: fixed;
+        top: 44.69vw;
+        left: 37.4vw;
+        height: 1.4vw;
+        width: auto;
+    }
+
+/* MINER 2 */
+
+/*  Depiction of Miner 2 including its Blockchain */
+
+    #miner2 {
+        position: fixed;
+        top: 39.2vw;
+        left: 66.7vw;
+        height: 4vw;
+        width: auto;
+    }
+
+    #miner2bc {
+        position: fixed;
+        top: 44vw;
+        left: 59.9vw;
+        height: 5vw;
+        width: auto;
+    }
+
+    #miner2_label {
+        position: fixed;
+        top: 37vw;
+        left: 64vw;
+        height: 11vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 1.5vw;
+        font-style: italic;
+    }
+
+    #miner2_address {
+        position: fixed;
+        top: 50vw;
+        left: 59.5vw;
+        height: 11vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 0.8vw;
+        font-style: italic;
+    }
+
+    #miner2_balance {
+        position: fixed;
+        top: 52.2vw;
+        left: 66.5vw;
+        height: 11vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 1.5vw;
+        font-style: italic;
+    }
+
+    #transaction_fee2{
+        position: fixed;
+        top: 54vw;
+        left: 64vw;
+        height: 11vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 0.8vw;
+        font-style: italic;
+    }
+
+/* Blocks of Miner 2 */
+
+    #miner2bcb1 {
+        position: fixed;
+        top: 44.4vw;
+        left: 72vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+    #miner2bcb2 {
+        position: fixed;
+        top: 44.4vw;
+        left: 74.7vw;
+        height: 1.9vw;
+        width: auto;
+    }
+
+/* Pow and Verification */
+
+    #miner2_pow {
+        position: fixed;
+        top: 39.03vw;
+        left: 71.2vw;
+        height: 3.8vw;
+        width: 6vw;
+        font-family: Arial;
+        font-size: 0.9vw;
+        word-wrap: break-word;
+    }
+
+    #miner2_pow_verification {
+        position: fixed;
+        top: 40vw;
+        left: 68.1vw;
+        height: 1.9vw;
+        width: auto;
+        font-family: Arial;
+        font-size: 0.9vw;
+        word-wrap: break-word;
+    }
+
+/* BUTTONS */
+
+/* Transaction Control Panel */
+
+    #panel_control {
+        position: fixed;
+        top: 34.8vw;
+        left: 1.3vw;
+        height: 21.2vw;
+        width: 12.1vw;
+        border-style: solid;
+        border-color: black;
+    }
+
+    #cleaning_request_alice{
+        position: fixed;
+        top: 35.2vw;
+        left: 2vw;
+        height: 1vw;
+        width: 1vw;
+        cursor: pointer;        
+    }
+
+    #cleaning_request_alice_label{
+        position: fixed;
+        top: 35.4vw;
+        left: 3.7vw;
+        height: 2vw;
+        width: 10vw;
+        font-family: Arial;
+        font-size: 0.8vw;
+    }
+
+    #cleaning_request_bob{
+        position: fixed;
+        top: 37vw;
+        left: 2vw;
+        height: 1vw;
+        width: 1vw;
+        cursor: pointer;        
+    }
+
+    #cleaning_request_bob_label{
+        position: fixed;
+        top: 37.2vw;
+        left: 3.7vw;
+        height: 2vw;
+        width: 10vw;
+        font-family: Arial;
+        font-size: 0.8vw;
+    }
+
+    #cleaning_confirmation{
+        position: fixed;
+        top: 38.8vw;
+        left: 2vw;
+        height: 1vw;
+        width: 1vw;
+        cursor: pointer;
+    }
+
+    #cleaning_confirmation_label{
+        position: fixed;
+        top: 39vw;
+        left: 3.7vw;
+        height: 2vw;
+        width: 10vw;
+        font-family: Arial;
+        font-size: 0.8vw;
+    }
+
+    #transaction_queue {
+        position: fixed;
+        top: 40.5vw;
+        left: 2vw;
+        height: 2vw;
+        width: 11vw;
+        font-family: Arial;
+        font-size: 0.8vw;
+        cursor: pointer;
+        color: black;
+        background-color: white;
+        border: 3px solid #00b388;
+    }
+
+    #block_preperation {
+        position: fixed;
+        top: 43vw;
+        left: 2vw;
+        height: 2vw;
+        width: 11vw;
+        font-family: Arial;
+        font-size: 0.8vw;
+        cursor: pointer;
+        color: black;
+        background-color: white;
+        border: 3px solid #00b388;
+    }
+
+    #pow {
+        position: fixed;
+        top: 45.5vw;
+        left: 2vw;
+        height: 2vw;
+        width: 11vw;
+        font-family: Arial;
+        font-size: 0.8vw;
+        cursor: pointer;
+        color: black;
+        background-color: white;
+        border: 3px solid #00b388;
+    }
+
+    #solution_communication {
+        position: fixed;
+        top: 48vw;
+        left: 2vw;
+        height: 2vw;
+        width: 11vw;
+        font-family: Arial;
+        font-size: 0.8vw;
+        cursor: pointer;
+        color: black;
+        background-color: white;
+        border: 3px solid #00b388;    
+    }
+
+    #solution_verification {
+        position: fixed;
+        top: 50.5vw;
+        left: 2vw;
+        height: 2vw;
+        width: 11vw;
+        font-family: Arial;
+        font-size: 0.8vw;
+        cursor: pointer;
+        color: black;
+        background-color: white;    
+        border: 3px solid #00b388;
+    }
+
+    #broadcast_block {
+        position: fixed;
+        top: 53vw;
+        left: 2vw;
+        height: 2vw;
+        width: 11vw;
+        font-family: Arial;
+        font-size: 0.8vw;
+        cursor: pointer;
+        color: black;
+        background-color: white;
+        border: 3px solid #00b388;
+    }
+
+/* Speed Settings */
+
+    #speed_slow{
+        position: fixed;
+        top: 53vw;
+        left: 13.7vw;
+        height: 1vw;
+        width: 1vw;
+        cursor: pointer;        
+    }
+
+    #speed_slow_label{
+        position: fixed;
+        top: 53.24vw;
+        left: 15.4vw;
+        font-family: Arial;
+        font-size: 0.8vw;
+    }
+
+    #speed_fast{
+        position: fixed;
+        top: 54.2vw;
+        left: 13.7vw;
+        height: 1vw;
+        width: 1vw;
+        cursor: pointer;        
+    }
+
+    #speed_fast_label{
+        position: fixed;
+        top: 54.45vw;
+        left: 15.4vw;
+        font-family: Arial;
+        font-size: 0.8vw;
+    }
+
+/* Buttons to restart the Animation of Transactions, reload the Page and switch to the Payment Dashboard */
+
+    #restart {
+        position: fixed;
+        top: 50.5vw;
+        left: 43.5vw;
+        height: 2vw;
+        width: 11vw;
+        font-family: Arial;
+        font-size: 0.7vw;
+        font-weight: bold;
+        cursor: pointer;
+        color: black;
+        background-color: white;
+        border: 3px solid #00b388;
+    }
+
+    #payment_dashboard {
+        position: fixed;
+        top: 53vw;
+        left: 43.5vw;
+        height: 2vw;
+        width: 11vw;
+        font-family: Arial;
+        font-size: 0.7vw;
+        font-weight: bold;
+        cursor: pointer;
+        color: black;
+        background-color: white;
+        border: 3px solid #00b388;
+    }
+
+/* CONTROL PANEL STYLING (overrides the positions and looks above) */
+
+    #panel_control {
+        top: 34.8vw;
+        height: 21.2vw;
+        box-sizing: border-box;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid #d5dedb;
+        border-radius: 0.7vw;
+        box-shadow: 0 0.3vw 1.2vw rgba(0, 0, 0, 0.12);
+        font-family: Arial, sans-serif;
+    }
+
+    #panel_title, #panel_steps_title {
+        position: fixed;
+        left: 2vw;
+        font-size: 0.62vw;
+        font-weight: bold;
+        letter-spacing: 0.08vw;
+        text-transform: uppercase;
+        color: #7a8a86;
+    }
+    #panel_title { top: 35.4vw; }
+    #panel_steps_title {
+        top: 40.4vw;
+        width: 11vw;
+        padding-top: 0.5vw;
+        border-top: 1px solid #e3e9e7;
+    }
+
+    /* Transaction type options */
+
+    #cleaning_request_alice, #cleaning_request_bob, #cleaning_confirmation {
+        left: 2vw;
+        width: 0.9vw;
+        height: 0.9vw;
+        margin: 0;
+        accent-color: #00b388;
+    }
+    #cleaning_request_alice { top: 36.6vw; }
+    #cleaning_request_bob   { top: 37.8vw; }
+    #cleaning_confirmation  { top: 39.0vw; }
+
+    #cleaning_request_alice_label, #cleaning_request_bob_label, #cleaning_confirmation_label {
+        left: 3.3vw;
+        height: auto;
+        font-size: 0.78vw;
+        line-height: 0.9vw;
+        color: #263532;
+    }
+    #cleaning_request_alice_label { top: 36.6vw; }
+    #cleaning_request_bob_label   { top: 37.8vw; }
+    #cleaning_confirmation_label  { top: 39.0vw; }
+
+    input[name="request_mode"]:disabled + span { color: #a9b4b1; }
+
+    /* Step buttons, numbered 1-6 */
+
+    #transaction_queue, #block_preperation, #pow,
+    #solution_communication, #solution_verification, #broadcast_block {
+        left: 1.75vw;
+        width: 11.2vw;
+        height: 1.85vw;
+        padding: 0 0.35vw 0 0.35vw;
+        display: flex;
+        align-items: center;
+        gap: 0.35vw;
+        text-align: left;
+        white-space: nowrap;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        font-size: 0.66vw;
+        font-weight: bold;
+        color: #0d5c49;
+        background: #ffffff;
+        border: 1px solid #00b388;
+        border-radius: 0.4vw;
+        transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+    #transaction_queue      { top: 41.6vw; }
+    #block_preperation      { top: 43.85vw; }
+    #pow                    { top: 46.1vw; }
+    #solution_communication { top: 48.35vw; }
+    #solution_verification  { top: 50.6vw; }
+    #broadcast_block        { top: 52.85vw; }
+
+    #transaction_queue::before, #block_preperation::before, #pow::before,
+    #solution_communication::before, #solution_verification::before, #broadcast_block::before {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.15vw;
+        height: 1.15vw;
+        border-radius: 50%;
+        font-size: 0.62vw;
+        color: #ffffff;
+        background: #00b388;
+    }
+    #transaction_queue::before      { content: "1"; }
+    #block_preperation::before      { content: "2"; }
+    #pow::before                    { content: "3"; }
+    #solution_communication::before { content: "4"; }
+    #solution_verification::before  { content: "5"; }
+    #broadcast_block::before        { content: "6"; }
+
+    #transaction_queue:hover:enabled, #block_preperation:hover:enabled, #pow:hover:enabled,
+    #solution_communication:hover:enabled, #solution_verification:hover:enabled, #broadcast_block:hover:enabled {
+        color: #ffffff;
+        background: #00b388;
+        box-shadow: 0 0.15vw 0.5vw rgba(0, 179, 136, 0.35);
+    }
+    #transaction_queue:hover:enabled::before, #block_preperation:hover:enabled::before, #pow:hover:enabled::before,
+    #solution_communication:hover:enabled::before, #solution_verification:hover:enabled::before, #broadcast_block:hover:enabled::before {
+        color: #00b388;
+        background: #ffffff;
+    }
+
+    /* Steps already done */
+    #transaction_queue:disabled, #block_preperation:disabled, #pow:disabled,
+    #solution_communication:disabled, #solution_verification:disabled, #broadcast_block:disabled {
+        cursor: default;
+        color: #8fa19c;
+        background: #f3f6f5;
+        border-color: #dbe3e0;
+    }
+    #transaction_queue:disabled::before, #block_preperation:disabled::before, #pow:disabled::before,
+    #solution_communication:disabled::before, #solution_verification:disabled::before, #broadcast_block:disabled::before {
+        content: "\2713";
+        background: #b8c7c3;
+    }
+
+    /* Animation speed, next to the panel */
+
+    /* Restart / Payment Dashboard buttons: same look as the step buttons, centred under the robot */
+
+    #restart, #payment_dashboard {
+        left: 42.25vw;
+        width: 13.5vw;
+        height: 1.85vw;
+        padding: 0 0.6vw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4vw;
+        white-space: nowrap;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        font-size: 0.66vw;
+        font-weight: bold;
+        color: #0d5c49;
+        background: #ffffff;
+        border: 1px solid #00b388;
+        border-radius: 0.4vw;
+        box-shadow: 0 0.15vw 0.6vw rgba(0, 0, 0, 0.08);
+        transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+    #restart           { top: 50.75vw; }
+    #payment_dashboard { top: 53vw; }
+
+    #restart::before           { content: "\21BB"; font-size: 0.85vw; }
+    #payment_dashboard::after  { content: "\2192"; font-size: 0.8vw; }
+
+    #restart:hover, #payment_dashboard:hover {
+        color: #ffffff;
+        background: #00b388;
+        box-shadow: 0 0.15vw 0.5vw rgba(0, 179, 136, 0.35);
+    }
+
+    #speed_slow, #speed_fast { accent-color: #00b388; margin: 0; }
+    #speed_slow_label, #speed_fast_label { color: #263532; }
+
+/* Blockchain log card (bottom right) */
+
+    #chain_log {
+        position: fixed;
+        top: 34.8vw;
+        left: 79.4vw;
+        width: 19.3vw;
+        height: 21.2vw;
+        box-sizing: border-box;
+        padding: 0.7vw 0.8vw;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid #d5dedb;
+        border-radius: 0.7vw;
+        box-shadow: 0 0.3vw 1.2vw rgba(0, 0, 0, 0.12);
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+    }
+    #chain_log_title {
+        font-size: 0.62vw;
+        font-weight: bold;
+        letter-spacing: 0.08vw;
+        text-transform: uppercase;
+        color: #7a8a86;
+        margin-bottom: 0.5vw;
+    }
+    #chain_log_title span {
+        margin-left: 0.3vw;
+        padding: 0.05vw 0.35vw;
+        border-radius: 1vw;
+        font-size: 0.55vw;
+        color: #ffffff;
+        background: #00b388;
+        letter-spacing: 0.04vw;
+    }
+    #chain_log_list {
+        flex: 1;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        overflow-y: auto;
+    }
+    #chain_log_list:not(:empty) + #chain_log_empty { display: none; }
+    #chain_log_empty {
+        font-size: 0.7vw;
+        line-height: 1.4;
+        color: #7a8a86;
+    }
+    .log-step {
+        display: flex;
+        gap: 0.5vw;
+        padding: 0.35vw 0;
+        border-bottom: 1px solid #eef2f1;
+    }
+    .log-step:last-child { border-bottom: none; }
+    .log-num {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.1vw;
+        height: 1.1vw;
+        margin-top: 0.05vw;
+        border-radius: 50%;
+        font-size: 0.6vw;
+        font-weight: bold;
+        color: #ffffff;
+        background: #b8c7c3;
+    }
+    .log-step.running .log-num { background: #f0ad4e; animation: log-pulse 1s infinite; }
+    .log-step.done .log-num { background: #00b388; }
+    .log-step.failed .log-num { background: #d9534f; }
+    @keyframes log-pulse { 50% { opacity: 0.45; } }
+    .log-title {
+        font-size: 0.68vw;
+        font-weight: bold;
+        color: #263532;
+    }
+    .log-detail {
+        margin-top: 0.1vw;
+        font-size: 0.6vw;
+        line-height: 1.35;
+        color: #5b6b67;
+        word-break: break-word;
+    }
+
+/* Pictures used when Miner 2 wins (positions are set by the script) */
+
+    #miner2_powsolution1, #miner2_powsolution2, #miner2_powsolution3, #miner2_powsolution4 {
+        position: fixed; top: 39.6vw; left: 72.4vw; height: 3vw; width: auto;
+    }
+    #miner1_pow_verification { position: fixed; top: 40vw; left: 29.7vw; height: 1.9vw; width: auto; }
+    #b4miner1_1 { position: fixed; top: 44.4vw; left: 72vw; height: 1.9vw; width: auto; }
+    #b4miner1_2 { position: fixed; top: 44.4vw; left: 74.7vw; height: 1.9vw; width: auto; }
+    #transaction4miner1_1 { position: fixed; top: 44.69vw; left: 73.07vw; height: 1.4vw; width: auto; }
+    #transaction4miner1_2 { position: fixed; top: 44.69vw; left: 75.8vw; height: 1.4vw; width: auto; }
+
+/* Transaction choice buttons (replace the old radio options) */
+
+    .kind_button {
+        position: fixed;
+        left: 1.75vw;
+        width: 11.2vw;
+        height: 1.15vw;
+        padding: 0 0.6vw;
+        box-sizing: border-box;
+        text-align: left;
+        white-space: nowrap;
+        font-family: Arial, sans-serif;
+        font-size: 0.64vw;
+        font-weight: bold;
+        color: #0d5c49;
+        background: #ffffff;
+        border: 1px solid #00b388;
+        border-radius: 0.4vw;
+        cursor: pointer;
+        transition: background-color 0.15s, color 0.15s;
+    }
+    #btn_request_alice { top: 36.4vw; }
+    #btn_request_bob   { top: 37.7vw; }
+    #btn_confirmation  { top: 39.0vw; }
+    .kind_button:hover:enabled { color: #ffffff; background: #00b388; }
+    .kind_button.selected { color: #ffffff; background: #00b388; }
+    .kind_button:disabled:not(.selected) {
+        cursor: not-allowed;
+        color: #a9b4b1;
+        background: #f3f6f5;
+        border-color: #dbe3e0;
+    }
+    .kind_button.selected:disabled { cursor: default; }
+
+/* LAYOUT v2: left box = transaction buttons only; right card = steps + live log */
+
+    #panel_control { top: 46.6vw; height: 9.4vw; }
+    #panel_title { top: 47.3vw; }
+    .kind_button { height: 1.8vw; font-size: 0.72vw; padding: 0 0.7vw; }
+    #btn_request_alice { top: 48.5vw; }
+    #btn_request_bob   { top: 50.6vw; }
+    #btn_confirmation  { top: 52.7vw; }
+
+    #chain_log_list { display: none; }
+    #chain_log.active #chain_log_list { display: block; }
+    #chain_log.active #chain_log_empty { display: none; }
+
+    #chain_log .log-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5vw;
+        padding: 0.2vw 0;
+        border-bottom: 1px solid #eef2f1;
+    }
+    #chain_log .log-body { flex: 1; min-width: 0; }
+    /* keep all six steps visible: at most two lines per step, the full text is in the tooltip */
+    #chain_log .log-step .log-detail {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    #chain_log .log-step .log-title { color: #8fa19c; }
+    #chain_log .log-step.running .log-num { animation: step-ready 1.4s ease-in-out infinite; }
+    #chain_log .log-step.running .log-title,
+    #chain_log .log-step.done .log-title,
+    #chain_log .log-step.failed .log-title { color: #263532; }
+
+    /* Step buttons live inside their row now */
+    #chain_log .step-btn {
+        position: static !important;
+        flex: none;
+        width: auto !important;
+        height: 1.3vw !important;
+        padding: 0 0.6vw !important;
+        margin-top: 0.05vw;
+        display: inline-flex;
+        align-items: center;
+        gap: 0;
+        font-family: Arial, sans-serif;
+        font-size: 0.62vw !important;
+        font-weight: bold;
+        color: #ffffff !important;
+        background: #00b388 !important;
+        border: none !important;
+        border-radius: 1vw !important;
+        box-shadow: 0 0.1vw 0.4vw rgba(0, 179, 136, 0.35);
+        cursor: pointer;
+        animation: step-ready 1.4s ease-in-out infinite;
+    }
+    #chain_log .step-btn::before { content: none !important; }
+    #chain_log .step-btn:hover:enabled { background: #009670 !important; }
+    #chain_log .step-btn { display: none !important; }  /* steps run automatically */
+    @keyframes step-ready { 50% { box-shadow: 0 0 0 0.3vw rgba(0, 179, 136, 0.18); } }
+
+/* Node text (address, balance, fee, price) centered under each node name */
+
+    #alice_address, #alice_balance { left: 15.54vw !important; }
+    #bob_address, #bob_balance { left: 86.95vw !important; }
+    #robot_address, #robot_balance, #robot_payment { left: 50.04vw !important; }
+    #miner1_address, #miner1_balance, #transaction_fee1 { left: 30.83vw !important; }
+    #miner2_address, #miner2_balance, #transaction_fee2 { left: 68.83vw !important; }
+    #alice_address, #alice_balance, #bob_address, #bob_balance, #robot_address, #robot_balance, #robot_payment, #miner1_address, #miner1_balance, #transaction_fee1, #miner2_address, #miner2_balance, #transaction_fee2 {
+        transform: translateX(-50%);
+        text-align: center;
+        white-space: nowrap;
+        width: auto !important;
+        right: auto !important;
+    }
+
+/* Switch button is locked while a transaction is running */
+    #payment_dashboard:disabled, #payment_dashboard:disabled:hover {
+        cursor: not-allowed;
+        color: #a9b4b1 !important;
+        background: #f3f6f5 !important;
+        border-color: #dbe3e0 !important;
+    }
+
+/* END OF FILE */

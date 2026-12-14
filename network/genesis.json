@@ -1,0 +1,24 @@
+{
+  "config": {
+    "chainId": 2017,
+    "homesteadBlock": 0,
+    "eip150Block": 0,
+    "eip155Block": 0,
+    "eip158Block": 0,
+    "byzantiumBlock": 0,
+    "constantinopleBlock": 0,
+    "petersburgBlock": 0,
+    "istanbulBlock": 0,
+    "berlinBlock": 0,
+    "ethash": {}
+  },
+  "nonce": "0x0000000000000042",
+  "difficulty": "0x20000",
+  "gasLimit": "0x7A1200",
+  "extraData": "0x",
+  "alloc": {
+    "00f8334f1c56f2091a9f000c27d9c93d59315550": { "balance": "1000000000000000000000" },
+    "00996b77622c6a90adfdbb896a69d8cf6de28439": { "balance": "1000000000000000000000" },
+    "00a329c0648769a73afac7f9381e08fb43dbea72": { "balance": "1000000000000000000000" }
+  }
+}

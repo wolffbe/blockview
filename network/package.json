@@ -1,0 +1,8 @@
+{
+  "name": "blockview-network",
+  "private": true,
+  "description": "Compiles and deploys the contracts to the private network",
+  "dependencies": {
+    "solc": "0.4.24"
+  }
+}
