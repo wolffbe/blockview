@@ -14,7 +14,7 @@ work, to every node holding the new block.
 > The layout, pictures and the six animated steps are the 2018 originals. The main change is
 > that the steps now really happen on a small private blockchain instead of being a pseudo
 > animation. The paper's evaluation (chapter 9) named this as the open point. See
-> [What changed since 2018](#what-changed-since-2018).
+> [Changes from the 2018 original](#changes-from-the-2018-original).
 
 ![The transaction simulation dashboard after a cleaning confirmation: Miner 1 won block #8, and the card on the right shows what happened on the chain in each of the six steps](docs/dashboard.png)
 
@@ -79,18 +79,36 @@ To stop the network, run `docker compose -f network/docker-compose.yml down`. Ad
 - Mining runs only while step 3 is running, so the chain stays still between demos. That
   matches the paper's point that real test networks are too fast to explain live.
 
-## What changed since 2018
+## Changes from the 2018 original
 
-| 2018 original | blockview |
-|---|---|
-| Steps are a pseudo animation. Only step 1 sends a transaction (single Parity dev node, instant seal) | All six steps happen for real on a 5-node proof-of-work network (geth, ethash) |
-| Miner 1 always "wins" | Both miners race, and the animation follows the real winner. A same-height tie (fork) is settled by mining one more block |
-| Radio buttons + six step buttons + Restart button | Three transaction buttons. The steps run automatically and are logged live |
-| Confirmation possible at any time | Only while a cleaning request is open |
-| Two animation speeds | One speed that is easy to follow |
-| Company name and logo | Removed |
-| Fixed pixel layout that is cut off on wide screens | Scales to the window |
-| Balances and fees from a fixed node | Read live from the chain. Fees are shown under the miner that earned them |
+The layout, pictures and the six animated steps are unchanged. The 2018 dashboard ran on
+a single Parity development node, and only its first step sent a real transaction. The
+following was changed so that the whole flow happens on a blockchain and runs on current tools:
+
+* Network: the single Parity dev node (`--chain dev`) became five geth 1.10 nodes in
+  Docker. Alice, Bob and the Robot each have their own node, and two miners run real
+  ethash proof of work. Start scripts set up the chain and deploy the contracts on first run.
+* Contracts: compiled with solc-js 0.4.24 instead of the Parity UI. The contracts are unchanged.
+* Steps 2-6: they used to be animation only. Now each one waits for the real event: the
+  miners' candidate blocks, the mined block, its arrival at the other miner, the
+  verification, and every node holding the block.
+* Proof of work: both miners race. The animation follows the miner that actually won, and
+  the block reward and fee are shown under that miner. If both miners find a block at the
+  same time, one more block is mined to settle the fork.
+* Control panel: the radio buttons, six step buttons and the Restart button became three
+  buttons (Cleaning Request Alice, Cleaning Request Bob, Cleaning Confirmation). One click
+  runs all six steps. A confirmation is only possible while a request is open. The slow/fast
+  speed choice became one speed.
+* The steps card on the right shows what happened on the chain in each step: tx hash,
+  block, nonce, winner and fee.
+* Interrupted runs: the switch to the payment page is locked while a transaction runs. If
+  the page is closed or reloaded anyway, the miners are stopped, and any transaction left
+  waiting is mined the next time the dashboard opens.
+* Layout: the page scales to the window instead of being cut off on wide screens. Balances
+  and fees are centered under the node names.
+* Company name and logo were removed.
+* Files: the libraries the pages use moved from `bower_components` to `ui/vendor`, the image
+  names are lower case, and RPC uses `127.0.0.1` instead of `localhost`.
 
 ## Repository layout
 
