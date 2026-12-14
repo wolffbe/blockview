@@ -10,11 +10,6 @@ work, to every node holding the new block.
 > Blockchain-Transaktionen auf Basis eines IoT-Showcases*
 > (Conceptualization and implementation of a dashboard to visualize blockchain transactions
 > based on an IoT showcase).
->
-> The layout, pictures and the six animated steps are the 2018 originals. The main change is
-> that the steps now really happen on a small private blockchain instead of being a pseudo
-> animation. The paper's evaluation (chapter 9) named this as the open point. See
-> [Changes from the 2018 original](#changes-from-the-2018-original).
 
 ![The transaction simulation dashboard after a cleaning confirmation: Miner 1 won block #8, and the card on the right shows what happened on the chain in each of the six steps](docs/dashboard.png)
 
